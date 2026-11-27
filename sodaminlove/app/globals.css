@@ -1,0 +1,134 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-navy: var(--navy);
+  --color-royal: var(--royal);
+  --color-sky: var(--sky);
+  --color-ice: var(--ice);
+  --color-pearl: var(--pearl);
+  --color-silver: var(--silver);
+  --color-champagne: var(--champagne);
+  --font-great-vibes: var(--font-script);
+  --font-cormorant: var(--font-heading);
+  --font-poppins: var(--font-body);
+  --animate-twinkle: twinkle 2s ease-in-out infinite;
+  --animate-pulse-soft: pulse-soft 2s ease-in-out infinite;
+}
+
+:root {
+  --navy: #0B1B3F;
+  --royal: #1E3A8A;
+  --sky: #7FB2E5;
+  --ice: #DCEBFA;
+  --pearl: #F7FAFD;
+  --silver: #C9D3E0;
+  --champagne: #E6D3A3;
+
+  --font-script: 'Great Vibes', serif;
+  --font-heading: 'Cormorant Garamond', serif;
+  --font-body: 'Poppins', sans-serif;
+}
+
+body {
+  min-height: 100vh;
+  background-color: var(--ice);
+  background-image:
+    radial-gradient(ellipse at 10% 10%, rgb(127 178 229 / 20%), transparent 34rem),
+    radial-gradient(ellipse at 90% 80%, rgb(230 211 163 / 16%), transparent 30rem);
+  color: var(--navy);
+  font-family: var(--font-body);
+}
+
+:where(button, a, input, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--champagne);
+  outline-offset: 3px;
+}
+
+@media (min-width: 1280px) and (hover: hover) and (pointer: fine) {
+  .invitation-navigation {
+    inset-inline: auto;
+    top: 50%;
+    bottom: auto;
+    left: calc(50% - 340px);
+    width: 76px;
+    max-width: none;
+    margin: 0;
+    transform: translateY(-50%);
+    border: 1px solid var(--silver);
+    border-radius: 1rem;
+    box-shadow: 0 12px 30px rgb(11 27 63 / 20%);
+  }
+
+  .invitation-navigation-items {
+    height: auto;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding: 0.75rem 0.5rem;
+  }
+
+  .invitation-navigation-button {
+    width: 100%;
+    min-height: 3.5rem;
+    border-radius: 0.75rem;
+    padding: 0.5rem 0.25rem;
+  }
+
+  .invitation-navigation-label {
+    text-align: center;
+  }
+
+  .invitation-bottom-spacer {
+    height: 0;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes twinkle {
+  0% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes pulse-soft {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes slide-left {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes slide-right {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
