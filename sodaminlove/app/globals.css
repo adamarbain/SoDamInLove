@@ -8,6 +8,9 @@
   --color-pearl: var(--pearl);
   --color-silver: var(--silver);
   --color-champagne: var(--champagne);
+  --color-rose: var(--rose);
+  --color-rose-deep: var(--rose-deep);
+  --color-sage: var(--sage);
   --font-great-vibes: var(--font-script);
   --font-cormorant: var(--font-heading);
   --font-poppins: var(--font-body);
@@ -16,13 +19,16 @@
 }
 
 :root {
-  --navy: #0B1B3F;
-  --royal: #1E3A8A;
-  --sky: #7FB2E5;
-  --ice: #DCEBFA;
-  --pearl: #F7FAFD;
-  --silver: #C9D3E0;
-  --champagne: #E6D3A3;
+  --navy: #49383a;
+  --royal: #826164;
+  --sky: #d69a9b;
+  --ice: #f7e9e5;
+  --pearl: #fffaf6;
+  --silver: #d8c6bd;
+  --champagne: #c5a36d;
+  --rose: #d58e9b;
+  --rose-deep: #b86f7d;
+  --sage: #9eaa93;
 
   --font-script: 'Great Vibes', serif;
   --font-heading: 'Cormorant Garamond', serif;
@@ -31,55 +37,119 @@
 
 body {
   min-height: 100vh;
-  background-color: var(--ice);
+  background-color: #fbf1ed;
   background-image:
-    radial-gradient(ellipse at 10% 10%, rgb(127 178 229 / 20%), transparent 34rem),
-    radial-gradient(ellipse at 90% 80%, rgb(230 211 163 / 16%), transparent 30rem);
+    radial-gradient(ellipse at 12% 18%, rgb(213 142 155 / 12%), transparent 34rem),
+    radial-gradient(ellipse at 88% 78%, rgb(197 163 109 / 10%), transparent 30rem);
   color: var(--navy);
   font-family: var(--font-body);
 }
 
 :where(button, a, input, textarea, [tabindex]):focus-visible {
-  outline: 2px solid var(--champagne);
+  outline: 2px solid var(--rose-deep);
   outline-offset: 3px;
 }
 
-@media (min-width: 1280px) and (hover: hover) and (pointer: fine) {
-  .invitation-navigation {
-    inset-inline: auto;
-    top: 50%;
-    bottom: auto;
-    left: calc(50% - 340px);
-    width: 76px;
-    max-width: none;
-    margin: 0;
-    transform: translateY(-50%);
-    border: 1px solid var(--silver);
-    border-radius: 1rem;
-    box-shadow: 0 12px 30px rgb(11 27 63 / 20%);
-  }
+.invitation-main {
+  position: relative;
+  border-inline: 1px solid rgb(184 111 125 / 10%);
+  box-shadow: 0 24px 70px rgb(73 56 58 / 12%);
+}
 
-  .invitation-navigation-items {
-    height: auto;
-    flex-direction: column;
-    gap: 0.5rem;
-    padding: 0.75rem 0.5rem;
-  }
+.invitation-hero {
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse at 50% 12%, rgb(255 255 255 / 90%), transparent 52%),
+    linear-gradient(180deg, #fff8f4 0%, #f8e9e4 74%, #f4e3df 100%);
+}
 
-  .invitation-navigation-button {
-    width: 100%;
-    min-height: 3.5rem;
-    border-radius: 0.75rem;
-    padding: 0.5rem 0.25rem;
-  }
+.invitation-hero::before {
+  position: absolute;
+  z-index: -1;
+  inset: 5% 5% 12%;
+  border: 1px solid rgb(184 111 125 / 22%);
+  border-radius: 50% 50% 3px 3px / 18% 18% 3px 3px;
+  box-shadow: inset 0 0 0 8px rgb(255 250 246 / 44%);
+  content: '';
+}
 
-  .invitation-navigation-label {
-    text-align: center;
-  }
+.invitation-hero::after {
+  position: absolute;
+  z-index: -1;
+  inset: auto 0 0;
+  height: 24%;
+  background:
+    radial-gradient(ellipse at 12% 100%, rgb(158 170 147 / 28%) 0 2%, transparent 20%),
+    radial-gradient(ellipse at 32% 100%, rgb(213 142 155 / 30%) 0 3%, transparent 24%),
+    radial-gradient(ellipse at 52% 100%, rgb(197 163 109 / 24%) 0 3%, transparent 24%),
+    radial-gradient(ellipse at 72% 100%, rgb(213 142 155 / 28%) 0 3%, transparent 22%),
+    radial-gradient(ellipse at 92% 100%, rgb(158 170 147 / 26%) 0 2%, transparent 20%);
+  content: '';
+  pointer-events: none;
+}
 
-  .invitation-bottom-spacer {
-    height: 0;
-  }
+.cover-stage {
+  background:
+    radial-gradient(ellipse at 50% 50%, rgb(255 255 255 / 70%), transparent 45%),
+    #fbf1ed;
+}
+
+.cover-book {
+  background:
+    radial-gradient(ellipse at 50% 20%, #fffdfb 0%, transparent 52%),
+    linear-gradient(155deg, #f8e8e4, #f2dedb 55%, #f8e9e3);
+  box-shadow: 0 22px 65px rgb(73 56 58 / 18%);
+}
+
+.cover-door {
+  background:
+    radial-gradient(ellipse at 50% 45%, rgb(255 250 246 / 93%), rgb(247 230 226 / 97%)),
+    linear-gradient(135deg, #fffaf6, #f3e1dd);
+  transition: transform 1200ms cubic-bezier(0.7, 0, 0.2, 1);
+}
+
+.cover-door::after {
+  position: absolute;
+  inset: 1.25rem;
+  border: 1px solid rgb(184 111 125 / 28%);
+  content: '';
+  pointer-events: none;
+}
+
+.cover-door-left {
+  transform-origin: left center;
+}
+
+.cover-door-right {
+  transform-origin: right center;
+}
+
+.cover-door-left[data-state='opening'],
+.cover-door-left[data-state='open'] {
+  transform: translateX(-102%);
+}
+
+.cover-door-right[data-state='opening'],
+.cover-door-right[data-state='open'] {
+  transform: translateX(102%);
+}
+
+.cover-seal {
+  border-radius: 47% 53% 52% 48% / 48% 46% 54% 52%;
+  background:
+    radial-gradient(circle at 34% 26%, rgb(255 255 255 / 55%), transparent 30%),
+    linear-gradient(145deg, #e8b3b6, #c97785);
+  box-shadow:
+    inset 0 0 0 5px rgb(255 250 246 / 42%),
+    inset 0 0 0 8px rgb(168 88 102 / 16%),
+    0 12px 26px rgb(117 66 73 / 24%),
+    0 0 38px rgb(213 142 155 / 28%);
+}
+
+.invitation-navigation {
+  border-color: rgb(255 255 255 / 30%);
+  background: rgb(202 125 142 / 96%);
+  box-shadow: 0 -8px 28px rgb(73 56 58 / 10%);
 }
 
 @keyframes fadeIn {
@@ -130,5 +200,16 @@ body {
   }
   to {
     transform: translateX(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }

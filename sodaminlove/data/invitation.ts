@@ -1,5 +1,5 @@
 const invitationCopy = {
-  coverPrompt: 'Ketik untuk buka',
+  coverPrompt: 'Klik untuk buka',
   openInvitation: 'Buka undangan',
   ampersand: '&',
   contactSides: {
@@ -15,13 +15,13 @@ const invitationCopy = {
     familyInvitation:
       'Dengan memohon rahmat dan ridha Allah SWT, kami mengundang anda untuk bersama-sama meraikan majlis perkahwinan anak-anak kami.',
     maleParentRole: 'Bapa',
-    femaleParentRole: 'Bibi',
+    femaleParentRole: 'Ibu',
     eventDetailsTitle: 'Butiran Majlis',
     dateTimeTitle: 'Tarikh & Masa',
     locationTitle: 'Lokasi',
     countdownTitle: 'Mengira Masa Ke Majlis',
     countdownUnits: ['Hari', 'Jam', 'Minit', 'Saat'],
-    programTitle: 'Program Majlis',
+    programTitle: 'Tentatif Majlis',
     galleryTitle: 'Galeri Foto',
     galleryAltPrefix: 'Galeri foto',
     closingTitle: 'Terima Kasih',
@@ -66,7 +66,7 @@ const invitationCopy = {
     guestsDecrease: 'Kurangkan bilangan kehadiran',
     guestsIncrease: 'Tambah bilangan kehadiran',
     messageLabel: 'Ucapan (Jika ada)',
-    messagePlaceholder: 'Tulis ucapan atau doa anda',
+    messagePlaceholder: 'Tulis ucapan atau zanda',
     close: 'Tutup',
     submit: 'Hantar',
     submitting: 'Menghantar...',
@@ -122,9 +122,9 @@ export interface InvitationData {
 }
 
 export const dummyInvitation: InvitationData = {
-  groom: "Danial",
-  bride: "Aina",
-  sealInitials: "AD",
+  groom: "Adam",
+  bride: "Aida Sophea",
+  sealInitials: "AA",
   title: "Walimatul Urus",
   day: "Sabtu",
   date: "27 Mac 2027",
@@ -132,15 +132,15 @@ export const dummyInvitation: InvitationData = {
   timezone: "Asia/Kuala_Lumpur",
   venue: "Tiffany Hall, Magica Subang",
   address: "No. 3 Jalan Zuhal U5/179, Level 4, Star Avenue Lifestyle Mall, 40150 Shah Alam, Selangor",
-  verseMalay: "Allah telah menyatukan dua hati yang tulus dan penuh kasih sayang.",
+  verseMalay: "Dan Kami menciptakan kamu berpasang-pasangan Surah An-Naba' [78:8]",
   arabicGreeting: "السلام عليكم ورحمة الله وبركاته",
   heroImage: "/images/hero.jpg",
   audioPath: "/audio/music.mp3",
   contacts: [
-    { name: "Bapa Danial", side: invitationCopy.contactSides.groom, phone: "60123456789" },
-    { name: "Bibi Aina", side: invitationCopy.contactSides.bride, phone: "60123456789" },
-    { name: "Bapa Aina", side: invitationCopy.contactSides.bride, phone: "60123456789" },
-    { name: "Bibi Danial", side: invitationCopy.contactSides.groom, phone: "60123456789" },
+    { name: "ARBAIN BIN RAMLI", side: invitationCopy.contactSides.groom, phone: "60195587140" },
+    { name: "NOR HAINI BINTI GAZALI", side: invitationCopy.contactSides.bride, phone: "60123456789" },
+    { name: "MOHD ZAKI BIN ZAINUDIN", side: invitationCopy.contactSides.bride, phone: "6016655422" },
+    { name: "HANISAH BINTI AHMAD @ SAID", side: invitationCopy.contactSides.groom, phone: "60193350103" },
   ],
   program: [
     { time: "11:30", activity: "Ketibaan tetamu" },

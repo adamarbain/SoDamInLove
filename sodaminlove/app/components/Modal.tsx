@@ -86,7 +86,7 @@ export default function Modal({ children, onClose }: ModalProps) {
         {/* Close button */}
         <button
           onClick={onClose}
-          className="absolute right-3 top-3 rounded-full bg-[var(--navy)] p-1.5 text-[var(--pearl)] transition-colors hover:bg-[var(--royal)]"
+          className="absolute right-3 top-3 rounded-full bg-[var(--navy)] p-1.5 text-[var(--pearl)] ring-2 ring-[var(--rose)] ring-offset-2 ring-offset-[var(--pearl)] transition-colors hover:bg-[var(--royal)]"
           aria-label={copy.popup.close}
         >
           <svg

@@ -1,6 +1,7 @@
 'use client'
 
 import React from 'react'
+import Image from 'next/image'
 import { dummyInvitation, EVENT_DATE } from '@/data/invitation'
 
 const { copy } = dummyInvitation
@@ -8,11 +9,10 @@ const { copy } = dummyInvitation
 // SVG Icons as components
 const ScallopDivider = ({ className }: { className?: string }) => (
   <svg viewBox="0 0 200 40" className={className} fill="none" xmlns="http://www.w3.org/2000/svg">
-    <path
-      d="M10,20 C50,5 90,5 130,20 C170,35 190,25 195,15 C200,5 180,5 140,20 C100,35 60,25 55,15 C50,5 30,5 10,20 Z"
-      fill="var(--champagne)"
-      opacity="0.6"
-    />
+    <path d="M8 20h70m44 0h70" stroke="var(--champagne)" strokeWidth="1.2" />
+    <path d="m100 7 11 13-11 13-11-13L100 7Z" stroke="var(--champagne)" strokeWidth="1.2" />
+    <circle cx="78" cy="20" r="2" fill="var(--champagne)" />
+    <circle cx="122" cy="20" r="2" fill="var(--champagne)" />
   </svg>
 )
 
@@ -28,6 +28,46 @@ const Sparkle = ({ left, top }: { left: string; top: string }) => (
     className="absolute rounded-full bg-sky shadow-[0_0_6px_var(--champagne)] animate-twinkle"
     style={{ left, top }}
   />
+)
+
+const BotanicalArtwork = () => (
+  <svg
+    aria-hidden="true"
+    viewBox="0 0 480 150"
+    className="pointer-events-none absolute inset-x-0 bottom-0 z-0 h-36 w-full opacity-75"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+  >
+    <g stroke="var(--sage)" strokeWidth="1.5">
+      <path d="M-8 150C38 130 44 96 76 72c18-14 30-22 38-42M30 150c32-20 45-43 50-67M488 150c-46-20-52-54-84-78-18-14-30-22-38-42M450 150c-32-20-45-43-50-67M135 150c18-20 30-34 40-68m170 68c-18-20-30-34-40-68" />
+    </g>
+    <g fill="var(--sage)" opacity=".72">
+      <ellipse cx="46" cy="111" rx="8" ry="17" transform="rotate(-48 46 111)" />
+      <ellipse cx="73" cy="87" rx="7" ry="15" transform="rotate(42 73 87)" />
+      <ellipse cx="103" cy="56" rx="7" ry="15" transform="rotate(-42 103 56)" />
+      <ellipse cx="435" cy="111" rx="8" ry="17" transform="rotate(48 435 111)" />
+      <ellipse cx="407" cy="87" rx="7" ry="15" transform="rotate(-42 407 87)" />
+      <ellipse cx="377" cy="56" rx="7" ry="15" transform="rotate(42 377 56)" />
+      <ellipse cx="166" cy="105" rx="6" ry="14" transform="rotate(-45 166 105)" />
+      <ellipse cx="314" cy="105" rx="6" ry="14" transform="rotate(45 314 105)" />
+    </g>
+    <g fill="#e5b0b0">
+      <g transform="translate(64 121)">
+        <ellipse cy="-10" rx="7" ry="11" /><ellipse cx="9" cy="-3" rx="7" ry="11" transform="rotate(72 9 -3)" />
+        <ellipse cx="6" cy="8" rx="7" ry="11" transform="rotate(144 6 8)" /><ellipse cx="-6" cy="8" rx="7" ry="11" transform="rotate(216 -6 8)" />
+        <ellipse cx="-9" cy="-3" rx="7" ry="11" transform="rotate(288 -9 -3)" />
+      </g>
+      <g transform="translate(416 121) scale(.8)">
+        <ellipse cy="-10" rx="7" ry="11" /><ellipse cx="9" cy="-3" rx="7" ry="11" transform="rotate(72 9 -3)" />
+        <ellipse cx="6" cy="8" rx="7" ry="11" transform="rotate(144 6 8)" /><ellipse cx="-6" cy="8" rx="7" ry="11" transform="rotate(216 -6 8)" />
+        <ellipse cx="-9" cy="-3" rx="7" ry="11" transform="rotate(288 -9 -3)" />
+      </g>
+    </g>
+    <g fill="var(--champagne)">
+      <circle cx="64" cy="121" r="3" /><circle cx="416" cy="121" r="3" />
+      <circle cx="132" cy="139" r="2" /><circle cx="348" cy="139" r="2" />
+    </g>
+  </svg>
 )
 
 const sparklePositions = [
@@ -60,19 +100,8 @@ const SectionDivider = () => (
 // Hero Section
 const Hero = () => {
   return (
-    <section className="relative min-h-screen flex items-center justify-center overflow-hidden bg-gradient-to-b from-navy to-royal text-pearl">
-      {/* Background image with blur and dark overlay */}
-      <div className="absolute inset-0 z-0 opacity-30">
-        <img
-          src={dummyInvitation.heroImage}
-          alt=""
-          className="w-full h-full object-cover blur-xl scale-110"
-          onError={(e) => {
-            (e.target as HTMLImageElement).style.display = 'none'
-          }}
-        />
-      </div>
-      <div className="absolute inset-0 z-0 bg-gradient-to-b from-navy/80 to-royal/90" />
+    <section className="invitation-hero relative flex min-h-screen items-center justify-center overflow-hidden text-navy">
+      <BotanicalArtwork />
 
       {/* Twinkling sparkles */}
       {sparklePositions.map(([left, top], i) => (
@@ -86,33 +115,31 @@ const Hero = () => {
       {/* Content */}
       <div className="relative z-10 text-center px-6 max-w-xl">
         {/* Arabic greeting */}
-        <h1 className="text-3xl md:text-4xl font-cormorant mb-4 leading-relaxed opacity-90">
+        <h1 className="mb-5 text-2xl leading-relaxed text-[var(--royal)]">
           {dummyInvitation.arabicGreeting}
         </h1>
 
         {/* Title */}
-        <h2 className="text-5xl md:text-6xl font-great-vibes mb-4 bg-gradient-to-r from-sky via-ice to-champagne bg-clip-text text-transparent">
+        <p className="mb-2 font-cormorant text-sm uppercase tracking-[0.24em] text-[var(--royal)]">
           {dummyInvitation.title}
-        </h2>
+        </p>
 
         {/* Names */}
-        <div className="flex items-center justify-center gap-3 mb-6">
-          <span className="text-4xl md:text-5xl font-great-vibes text-pearl drop-shadow-lg">
-            {dummyInvitation.groom}
-          </span>
-          <span className="text-4xl md:text-5xl font-great-vibes text-champagne drop-shadow-lg">{copy.ampersand}</span>
-          <span className="text-4xl md:text-5xl font-great-vibes text-pearl drop-shadow-lg">
-            {dummyInvitation.bride}
-          </span>
-        </div>
+        <h2 className="mb-1 font-great-vibes text-5xl leading-tight text-[var(--rose-deep)] md:text-6xl">
+          {dummyInvitation.bride}
+        </h2>
+        <p className="mb-1 font-great-vibes text-3xl text-[var(--champagne)]">{copy.ampersand}</p>
+        <h2 className="mb-6 font-great-vibes text-5xl leading-tight text-[var(--rose-deep)] md:text-6xl">
+          {dummyInvitation.groom}
+        </h2>
 
         {/* Date */}
-        <p className="text-xl md:text-2xl font-cormorant mb-4 opacity-90">
+        <p className="mb-5 font-cormorant text-xl tracking-wide text-[var(--navy)]">
           {dummyInvitation.day}, {dummyInvitation.date}
         </p>
 
         {/* Verse */}
-        <p className="text-base md:text-lg font-poppins italic opacity-85 leading-relaxed max-w-md mx-auto">
+        <p className="px-10 text-center font-poppins text-xs italic leading-relaxed whitespace-pre-line text-[var(--royal)]">
           {dummyInvitation.verseMalay}
         </p>
       </div>
@@ -121,82 +148,179 @@ const Hero = () => {
 }
 
 // Doa / Verse Section
-const DoaSection = () => (
-  <section className="py-16 px-6 bg-gradient-to-b from-pearl to-ice">
-    <div className="max-w-xl mx-auto">
-      <SectionDivider />
-      <h3 className="text-3xl font-cormorant text-center mb-8 text-navy">
-      {copy.sections.prayerTitle}
-      </h3>
-      <div className="bg-white/80 backdrop-blur-sm rounded-2xl p-8 shadow-lg border border-silver/50">
-        <p className="text-xl md:text-2xl font-great-vibes text-center text-navy leading-relaxed mb-6">
-          {dummyInvitation.verseMalay}
-        </p>
-        <div className="flex justify-center gap-4">
-          {[...Array(3)].map((_, i) => (
-            <PearlDot key={i} size={12} />
-          ))}
-        </div>
+// const DoaSection = () => (
+//   <section className="py-16 px-6 bg-gradient-to-b from-pearl to-ice">
+//     <div className="max-w-xl mx-auto">
+//       <SectionDivider />
+//       <h3 className="text-3xl font-cormorant text-center mb-8 text-navy">
+//       {copy.sections.prayerTitle}
+//       </h3>
+//       <div className="bg-white/80 backdrop-blur-sm rounded-2xl p-8 shadow-lg border border-silver/50">
+//         <p className="text-xl md:text-2xl font-great-vibes text-center text-navy leading-relaxed mb-6">
+//           {dummyInvitation.verseMalay}
+//         </p>
+//         <div className="flex justify-center gap-4">
+//           {[...Array(3)].map((_, i) => (
+//             <PearlDot key={i} size={12} />
+//           ))}
+//         </div>
+//       </div>
+//     </div>
+//   </section>
+// )
+
+const FloralEdge = () => (
+  <svg
+    aria-hidden="true"
+    viewBox="0 0 120 300"
+    className="pointer-events-none absolute right-0 top-0 z-0 h-72 w-28 opacity-70"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+  >
+    <path d="M111 -8C78 38 116 69 84 106c-25 29 5 54-22 88-19 24 2 50-37 100" stroke="var(--sage)" strokeWidth="2" />
+    <path d="M99 35c-25-3-37-15-39-29 20-2 34 8 39 29ZM90 84c21-17 37-18 49-9-11 17-28 22-49 9ZM65 135c-23-4-34-16-35-30 20-1 32 10 35 30ZM55 192c21-16 37-17 48-7-11 16-28 21-48 7ZM38 247c-20-4-30-15-31-28 18 0 29 10 31 28Z" fill="var(--sage)" opacity=".8" />
+    <g fill="#e5b0b0">
+      <circle cx="97" cy="50" r="8" /><circle cx="109" cy="59" r="8" /><circle cx="108" cy="73" r="8" />
+      <circle cx="96" cy="79" r="8" /><circle cx="84" cy="70" r="8" /><circle cx="85" cy="56" r="8" />
+      <circle cx="68" cy="156" r="7" /><circle cx="79" cy="164" r="7" /><circle cx="77" cy="177" r="7" />
+      <circle cx="65" cy="182" r="7" /><circle cx="54" cy="174" r="7" /><circle cx="56" cy="161" r="7" />
+    </g>
+    <g fill="var(--champagne)">
+      <circle cx="97" cy="65" r="3" /><circle cx="66" cy="169" r="3" />
+    </g>
+  </svg>
+)
+
+const CouplePortrait = ({ name, source }: { name: string; source?: string }) => {
+  const [imageLoaded, setImageLoaded] = React.useState(false)
+  const initials = name
+    .trim()
+    .split(/\s+/)
+    .slice(0, 2)
+    .map((part) => part[0])
+    .join('')
+
+  return (
+    <div className="relative h-36 w-24 shrink-0">
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 120 180"
+        className="absolute inset-0 h-full w-full"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <path d="M60 4c7 9 15 11 24 8-1 10 3 18 12 23-8 7-11 15-8 24 12 1 20 9 23 19-9 5-13 13-12 23 1 29-17 48-39 70-22-22-40-41-39-70 1-10-3-18-12-23 3-10 11-18 23-19 3-9 0-17-8-24 9-5 13-13 12-23 9 3 17 1 24-8Z" stroke="var(--champagne)" strokeWidth="2.5" />
+        <path d="M60 13c23 0 39 18 39 43v49c0 25-16 42-39 61-23-19-39-36-39-61V56c0-25 16-43 39-43Z" stroke="var(--champagne)" strokeWidth="1.2" />
+        <circle cx="60" cy="6" r="3" fill="var(--champagne)" />
+        <circle cx="60" cy="174" r="3" fill="var(--champagne)" />
+      </svg>
+      <div className="absolute inset-[15px] flex items-center justify-center overflow-hidden rounded-[50%] border border-[var(--champagne)]/70 bg-gradient-to-br from-white to-[var(--ice)] shadow-inner">
+        {!imageLoaded && (
+          <span className="font-great-vibes text-4xl text-[var(--rose-deep)]">
+            {initials}
+          </span>
+        )}
+        {source && (
+          <Image
+            src={source}
+            alt={name}
+            fill
+            sizes="74px"
+            className={`absolute inset-0 h-full w-full object-cover transition-opacity ${imageLoaded ? 'opacity-100' : 'opacity-0'}`}
+            onLoad={() => setImageLoaded(true)}
+            onError={() => setImageLoaded(false)}
+          />
+        )}
       </div>
     </div>
-  </section>
-)
+  )
+}
 
 // Couple + Parents Section
-const CoupleSection = () => (
-  <section className="py-16 px-6 bg-gradient-to-b from-ice to-sky text-navy">
-    <div className="max-w-xl mx-auto text-center">
-      <SectionDivider />
-      <h3 className="text-3xl font-cormorant mb-8">
-        {copy.sections.coupleTitle}
-      </h3>
+const CoupleSection = () => {
+  const parties = [
+    {
+      label: copy.contactSides.bride,
+      contacts: dummyInvitation.contacts.filter((contact) => contact.side === copy.contactSides.bride),
+    },
+    // {
+    //   label: copy.contactSides.groom,
+    //   contacts: dummyInvitation.contacts.filter((contact) => contact.side === copy.contactSides.groom),
+    // },
+  ]
 
-      {/* Couple names */}
-      <div className="flex flex-col md:flex-row items-center justify-center gap-4 mb-10">
-        <div className="bg-white/70 backdrop-blur-sm rounded-xl p-6 shadow-lg border border-silver/50 w-full">
-          <p className="text-sm uppercase tracking-wider text-silver mb-2">{copy.sections.groomRole}</p>
-          <h4 className="text-3xl font-great-vibes text-navy">{dummyInvitation.groom}</h4>
-        </div>
-        <span className="text-5xl font-great-vibes text-champagne">{copy.ampersand}</span>
-        <div className="bg-white/70 backdrop-blur-sm rounded-xl p-6 shadow-lg border border-silver/50 w-full">
-          <p className="text-sm uppercase tracking-wider text-silver mb-2">{copy.sections.brideRole}</p>
-          <h4 className="text-3xl font-great-vibes text-navy">{dummyInvitation.bride}</h4>
-        </div>
-      </div>
+  return (
+    <>
+      <section className="relative overflow-hidden bg-rose-50 px-6 py-12 text-gray-700">
+        <FloralEdge />
+        <div className="relative z-10 mx-auto max-w-xl text-center">
+          <p className="font-cormorant text-2xl leading-relaxed text-[var(--navy)]">
+            {dummyInvitation.arabicGreeting}
+          </p>
+          <p className="mx-auto mt-8 max-w-sm text-sm leading-relaxed">
+            Assalamualaikum dan Selamat Sejahtera
+            <br />
+            Dengan nama Allah yang Maha Pengasih
+            <br />
+            lagi Maha Penyayang
+          </p>
 
-      {/* Parents */}
-      <p className="text-lg font-poppins mb-6 opacity-85">
-        {copy.sections.familyIntro}
-      </p>
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-10">
-        {dummyInvitation.contacts.map((contact, i) => (
-          <div
-            key={i}
-            className="bg-white/70 backdrop-blur-sm rounded-xl p-4 shadow-md border border-silver/50 text-center"
-          >
-            <p className="text-sm uppercase tracking-wider text-silver mb-1">
-              {contact.side === copy.contactSides.groom
-                ? copy.sections.maleParentRole
-                : copy.sections.femaleParentRole}
-            </p>
-            <h5 className="text-lg font-poppins font-semibold text-navy">
-              {contact.name}
-            </h5>
+          <div className="mt-8 space-y-6">
+            {parties.map((party) => (
+              <div key={party.label}>
+                <h3 className="mb-2 font-cormorant text-lg tracking-wide">
+                  {party.label}
+                </h3>
+                {party.contacts.map((contact, index) => (
+                  <React.Fragment key={`${contact.name}-${index}`}>
+                    {index > 0 && (
+                      <p className="font-cormorant text-lg text-[var(--rose)]">
+                        {copy.ampersand}
+                      </p>
+                    )}
+                    <p className="font-cormorant text-xl font-semibold uppercase leading-tight tracking-wide text-[var(--rose-deep)]">
+                      {contact.name}
+                    </p>
+                  </React.Fragment>
+                ))}
+              </div>
+            ))}
           </div>
-        ))}
-      </div>
 
-      <p className="text-base md:text-lg italic opacity-75">
-        {copy.sections.familyInvitation}
-      </p>
-    </div>
-  </section>
-)
+          <p className="mx-auto mt-9 max-w-sm text-sm leading-relaxed">
+            {copy.sections.familyInvitation}
+          </p>
+        </div>
+      </section>
+
+      <section className="relative overflow-hidden bg-rose-50 px-6 pb-12 pt-6 text-gray-700">
+        <div className="relative z-10 mx-auto max-w-sm space-y-10">
+          <div className="flex items-center gap-4">
+            <CouplePortrait name={dummyInvitation.bride} source={dummyInvitation.gallery[0]} />
+            <p className="min-w-0 flex-1 text-center font-cormorant text-2xl font-medium uppercase leading-tight tracking-wide text-[var(--rose-deep)]">
+              {dummyInvitation.bride}
+            </p>
+          </div>
+          <p className="text-center font-cormorant text-lg italic text-[var(--rose)]">
+            dan pilihan pasangannya
+          </p>
+          <div className="flex items-center gap-4">
+            <p className="min-w-0 flex-1 text-center font-cormorant text-2xl font-medium uppercase leading-tight tracking-wide text-[var(--rose-deep)]">
+              {dummyInvitation.groom}
+            </p>
+            <CouplePortrait name={dummyInvitation.groom} source={dummyInvitation.gallery[1]} />
+          </div>
+          <SectionDivider />
+        </div>
+      </section>
+    </>
+  )
+}
 
 // Event Details Section
 const EventDetails = () => {
   return (
-    <section className="py-16 px-6 bg-gradient-to-b from-navy to-royal text-pearl">
+    <section className="bg-gradient-to-b from-pearl to-ice px-6 py-16 text-navy">
       <div className="max-w-xl mx-auto">
         <SectionDivider />
         <h3 className="text-3xl font-cormorant text-center mb-8">
@@ -204,8 +328,8 @@ const EventDetails = () => {
         </h3>
 
         {/* Date & Time Card */}
-        <div className="bg-white/10 backdrop-blur-md rounded-2xl p-8 shadow-xl border border-silver/30 mb-6">
-          <p className="text-sm uppercase tracking-wider text-sky mb-4">{copy.sections.dateTimeTitle}</p>
+        <div className="mb-6 rounded-2xl border border-silver/60 bg-white/75 p-8 shadow-lg shadow-[var(--navy)]/5 backdrop-blur-sm">
+          <p className="mb-4 text-sm uppercase tracking-wider text-[var(--rose-deep)]">{copy.sections.dateTimeTitle}</p>
           <div className="flex flex-col md:flex-row items-center justify-center gap-4 md:gap-8">
             <div className="text-center">
               <p className="text-2xl font-poppins mb-1">{dummyInvitation.day}</p>
@@ -220,9 +344,9 @@ const EventDetails = () => {
         </div>
 
         {/* Venue Card */}
-        <div className="bg-white/10 backdrop-blur-md rounded-2xl p-8 shadow-xl border border-silver/30">
-          <p className="text-sm uppercase tracking-wider text-sky mb-4">{copy.sections.locationTitle}</p>
-          <h4 className="text-2xl font-great-vibes mb-3 text-pearl">
+        <div className="rounded-2xl border border-silver/60 bg-white/75 p-8 shadow-lg shadow-[var(--navy)]/5 backdrop-blur-sm">
+          <p className="mb-4 text-sm uppercase tracking-wider text-[var(--rose-deep)]">{copy.sections.locationTitle}</p>
+          <h4 className="text-2xl font-great-vibes mb-3 text-navy">
             {dummyInvitation.venue}
           </h4>
           <p className="text-base md:text-lg leading-relaxed opacity-90">
@@ -260,7 +384,7 @@ const Countdown = () => {
   }, [])
 
   return (
-    <section className="py-12 px-6 bg-gradient-to-b from-royal to-navy text-pearl">
+    <section className="bg-gradient-to-b from-ice to-sky px-6 py-12 text-navy">
       <div className="max-w-xl mx-auto text-center">
         <h3 className="text-2xl font-cormorant mb-8 opacity-90">
           {copy.sections.countdownTitle}
@@ -274,12 +398,12 @@ const Countdown = () => {
           ].map((item, i) => (
             <div
               key={i}
-              className="bg-white/10 backdrop-blur-sm rounded-xl p-2 sm:p-4 shadow-lg border border-silver/30"
+              className="rounded-xl border border-silver/60 bg-white/75 p-2 shadow-md backdrop-blur-sm sm:p-4"
             >
-              <p className="whitespace-nowrap text-2xl sm:text-4xl font-great-vibes text-champagne mb-2">
+              <p className="whitespace-nowrap text-2xl sm:text-4xl font-great-vibes text-rose-deep mb-2">
                 {item.value.toString().padStart(2, '0')}
               </p>
-              <p className="text-[10px] sm:text-xs uppercase tracking-wider text-silver">
+              <p className="text-[10px] sm:text-xs uppercase tracking-wider text-royal">
                 {item.label}
               </p>
             </div>
@@ -294,42 +418,28 @@ const Countdown = () => {
 const ProgramTimeline = () => {
   return (
     <section className="py-16 px-6 bg-gradient-to-b from-pearl to-ice text-navy">
-      <div className="max-w-xl mx-auto">
-        <SectionDivider />
-        <h3 className="text-3xl font-cormorant text-center mb-8">
+      <div className="mx-auto max-w-xl">
+        <h3 className="mb-8 text-center font-great-vibes text-4xl text-navy">
           {copy.sections.programTitle}
         </h3>
 
-        <div className="relative">
-          {/* Vertical line */}
-          <div className="absolute left-1/2 -translate-x-1/2 h-full w-0.5 bg-gradient-to-b from-sky to-navy opacity-40" />
-
-          {/* Timeline items */}
-          {dummyInvitation.program.map((item, i) => (
-            <div
-              key={i}
-              className="relative flex items-center justify-between mb-8 md:mb-12"
+        <ol className="mx-auto max-w-xs">
+          {dummyInvitation.program.map((item, index) => (
+            <li
+              key={`${item.time}-${item.activity}-${index}`}
+              className="relative flex flex-col items-center pb-7 text-center last:pb-0"
             >
-              {/* Time dot */}
-              <div className="absolute left-1/2 -translate-x-1/2 w-4 h-4 rounded-full bg-champagne shadow-[0_0_8px_var(--champagne)] z-10" />
-
-              {/* Content */}
-              <div className="hidden flex-1 text-right pr-6 md:block md:flex-none">
-                <p className="text-xl font-great-vibes text-navy mb-1">{item.time}</p>
-                <p className="text-base opacity-85">{item.activity}</p>
-              </div>
-
-              {/* Center dot (hidden on mobile) */}
-              <div className="hidden md:block absolute left-1/2 -translate-x-1/2 w-4 h-4 rounded-full bg-champagne shadow-[0_0_8px_var(--champagne)] z-10" />
-
-              {/* Content */}
-              <div className="flex-1 md:flex-none pl-6">
-                <p className="text-xl font-great-vibes text-navy mb-1">{item.time}</p>
-                <p className="text-base opacity-85">{item.activity}</p>
-              </div>
-            </div>
+              <p className="text-sm font-medium leading-5">{item.time}</p>
+              <p className="text-base leading-6 text-[var(--navy)]/85">{item.activity}</p>
+              {index < dummyInvitation.program.length - 1 && (
+                <span
+                  aria-hidden="true"
+                  className="absolute bottom-0 left-1/2 h-6 w-px -translate-x-1/2 bg-[var(--navy)]/60"
+                />
+              )}
+            </li>
           ))}
-        </div>
+        </ol>
       </div>
     </section>
   )
@@ -353,7 +463,7 @@ const Gallery = () => {
             >
               <div
                 aria-hidden="true"
-                className="absolute inset-0 bg-gradient-to-br from-navy to-royal"
+                className="absolute inset-0 bg-gradient-to-br from-[var(--rose)] to-[var(--sage)]"
               />
               <img
                 src={src}
@@ -364,7 +474,7 @@ const Gallery = () => {
                 }}
               />
               {/* Gradient fallback */}
-              <div className="absolute inset-0 bg-gradient-to-br from-navy/80 to-royal/80 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+              <div className="absolute inset-0 bg-gradient-to-br from-[var(--rose-deep)]/50 to-[var(--champagne)]/40 opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
             </div>
           ))}
         </div>
@@ -376,20 +486,20 @@ const Gallery = () => {
 // Closing Section
 const ClosingSection = () => {
   return (
-    <section className="py-16 px-6 bg-gradient-to-b from-navy to-royal text-pearl">
+    <section className="bg-gradient-to-b from-sky to-ice px-6 py-16 text-navy">
       <div className="max-w-xl mx-auto text-center">
         <SectionDivider />
-        <h3 className="text-2xl font-cormorant mb-8 opacity-90">
+        <h3 className="text-2xl font-cormorant mb-8">
           {copy.sections.closingTitle}
         </h3>
 
-        <p className="text-lg md:text-xl font-poppins leading-relaxed mb-6 opacity-85">
+        <p className="mb-6 font-poppins text-lg leading-relaxed text-royal md:text-xl">
           {copy.sections.closingMessage}
         </p>
 
         {/* Seal */}
         <div className="relative inline-block mb-8">
-          <div className="w-20 h-20 rounded-full bg-gradient-to-br from-champagne to-sky shadow-[0_0_20px_var(--champagne)] flex items-center justify-center animate-pulse-soft">
+          <div className="flex h-20 w-20 items-center justify-center rounded-full bg-gradient-to-br from-champagne to-rose shadow-[0_0_20px_var(--champagne)]">
             <span className="text-3xl font-great-vibes text-navy">
               {dummyInvitation.sealInitials}
             </span>
@@ -398,7 +508,7 @@ const ClosingSection = () => {
           <div className="absolute inset-0 rounded-full bg-champagne/20 blur-xl" />
         </div>
 
-        <p className="text-sm uppercase tracking-wider text-silver opacity-75">
+        <p className="text-sm uppercase tracking-wider text-royal">
           {copy.sections.footerMessage}
         </p>
       </div>
@@ -409,12 +519,12 @@ const ClosingSection = () => {
 // MainContent Component
 export default function MainContent() {
   return (
-    <main className="mx-auto min-h-screen max-w-[480px] bg-gradient-to-b from-pearl to-navy shadow-xl">
+    <main className="invitation-main mx-auto min-h-screen max-w-[480px] bg-gradient-to-b from-pearl to-ice">
       {/* Hero */}
       <Hero />
 
       {/* Doa / Verse */}
-      <DoaSection />
+      {/* <DoaSection /> */}
 
       {/* Couple + Parents */}
       <CoupleSection />

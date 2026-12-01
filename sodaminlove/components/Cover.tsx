@@ -25,74 +25,50 @@ export default function Cover({ onTap, onOpen }: CoverProps) {
   };
 
   return (
-    <div className="relative h-screen w-full overflow-hidden">
-      {/* Left Panel */}
-      <div
-        className="absolute inset-0 bg-gradient-to-r from-navy to-royal transition-transform duration-[1200ms] ease-in-out"
-        style={{
-          transform: state === 'closed' ? 'translateX(0)' : state === 'opening' ? 'translateX(-50%)' : 'translateX(-100%)',
-        }}
-      >
-        {/* Scallop Pattern */}
-        <div className="absolute inset-0 opacity-10">
-          <svg width="100%" height="100%">
-            <pattern id="scallop-left" x="0" y="0" width="100" height="100" patternUnits="userSpaceOnUse">
-              <path d="M50 0 C80 20 90 50 70 70 C40 90 10 80 0 50 C-10 20 0 -10 50 0 Z" fill="currentColor" />
-            </pattern>
-            <rect width="100%" height="100%" fill="url(#scallop-left)" />
-          </svg>
+    <div className="cover-stage flex min-h-dvh w-full justify-center overflow-hidden">
+      <div className="cover-book relative min-h-dvh w-full max-w-[480px] overflow-hidden">
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_100%,rgba(213,142,155,0.14),transparent_55%)]" />
+        <div className="absolute inset-x-10 top-12 z-20 text-center text-[var(--royal)]">
+          <p className="font-cormorant text-xs uppercase tracking-[0.32em]">Dengan penuh kesyukuran</p>
+          <p className="mt-4 font-great-vibes text-4xl text-[var(--rose-deep)]">{dummyInvitation.title}</p>
+          <p className="mt-2 font-cormorant text-lg">
+            {dummyInvitation.bride} <span className="text-[var(--champagne)]">&amp;</span> {dummyInvitation.groom}
+          </p>
         </div>
-      </div>
 
-      {/* Right Panel */}
-      <div
-        className="absolute inset-0 bg-gradient-to-l from-royal to-navy transition-transform duration-[1200ms] ease-in-out"
-        style={{
-          transform: state === 'closed' ? 'translateX(0)' : state === 'opening' ? 'translateX(50%)' : 'translateX(100%)',
-        }}
-      >
-        {/* Scallop Pattern */}
-        <div className="absolute inset-0 opacity-10">
-          <svg width="100%" height="100%">
-            <pattern id="scallop-right" x="0" y="0" width="100" height="100" patternUnits="userSpaceOnUse">
-              <path d="M50 0 C80 20 90 50 70 70 C40 90 10 80 0 50 C-10 20 0 -10 50 0 Z" fill="currentColor" />
-            </pattern>
-            <rect width="100%" height="100%" fill="url(#scallop-right)" />
-          </svg>
-        </div>
-      </div>
-
-      {/* Pearl Seal Button */}
-      <button
-        onClick={handleTap}
-        disabled={state !== 'closed'}
-        className="absolute inset-0 flex items-center justify-center z-10"
-        aria-label={dummyInvitation.copy.openInvitation}
-      >
         <div
-          className="relative w-24 h-24 rounded-full bg-gradient-to-br from-pearl to-ice shadow-[0_0_30px_rgba(247,250,253,0.5)] flex items-center justify-center transition-transform duration-300 animate-pulse-soft"
-          style={{
-            boxShadow: '0 0 30px rgba(247, 250, 253, 0.5), 0 0 60px rgba(214, 235, 251, 0.3)',
-          }}
-        >
-          {/* Inner pearl glow */}
-          <div className="absolute inset-2 rounded-full bg-gradient-to-br from-ice to-silver opacity-80" />
-          
-          {/* Initials in Great Vibes font */}
-          <h1 
-            className="relative text-4xl font-[Great_Vibes] text-navy font-bold tracking-wider"
-            style={{ fontFamily: 'Great Vibes, serif' }}
-          >
-            {dummyInvitation.sealInitials}
-          </h1>
+          aria-hidden="true"
+          className="cover-door cover-door-left absolute inset-y-0 left-0 z-10 w-1/2 border-r border-[var(--rose-deep)]/15"
+          data-state={state}
+        />
+        <div
+          aria-hidden="true"
+          className="cover-door cover-door-right absolute inset-y-0 right-0 z-10 w-1/2 border-l border-[var(--rose-deep)]/15"
+          data-state={state}
+        />
+
+        <div className="pointer-events-none absolute inset-x-0 top-1/2 z-20 flex -translate-y-1/2 justify-center">
+          <div className="h-px w-full bg-gradient-to-r from-transparent via-[var(--champagne)]/70 to-transparent" />
         </div>
-      </button>
 
-      {/* Tap Text */}
-      <p className="absolute bottom-8 left-0 right-0 text-center text-silver text-sm animate-pulse">
-        {dummyInvitation.copy.coverPrompt}
-      </p>
+        <button
+          onClick={handleTap}
+          disabled={state !== 'closed'}
+          className="absolute inset-0 z-30 flex items-center justify-center"
+          aria-label={dummyInvitation.copy.openInvitation}
+        >
+          <span className="cover-seal relative flex h-28 w-28 items-center justify-center transition-transform duration-300 hover:scale-105">
+            <span className="absolute inset-3 rounded-full border border-white/40" />
+            <span className="relative font-cormorant text-3xl font-semibold tracking-wide text-[#fffaf6]">
+              {dummyInvitation.sealInitials}
+            </span>
+          </span>
+        </button>
 
+        <p className="absolute bottom-12 left-0 right-0 z-30 text-center font-cormorant text-base tracking-wide text-[var(--royal)]">
+          {dummyInvitation.copy.coverPrompt}
+        </p>
+      </div>
     </div>
   );
 }

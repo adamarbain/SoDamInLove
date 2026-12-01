@@ -68,8 +68,8 @@ export default function BottomNav({ onNavigate, activePopup }: BottomNavProps) {
             key={item.id}
             type="button"
             onClick={() => onNavigate(item.id)}
-            className={`invitation-navigation-button flex flex-col items-center gap-1 transition-colors hover:text-[var(--champagne)] ${
-              activePopup === item.id ? 'text-[var(--champagne)]' : 'text-[var(--silver)]'
+            className={`invitation-navigation-button flex flex-col items-center gap-1 transition-colors hover:text-white ${
+              activePopup === item.id ? 'text-white' : 'text-white/80'
             }`}
             aria-label={item.label}
             aria-haspopup="dialog"
