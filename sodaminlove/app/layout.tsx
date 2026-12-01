@@ -5,7 +5,7 @@ import { dummyInvitation } from '@/data/invitation';
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: `${dummyInvitation.groom} & ${dummyInvitation.bride} — ${dummyInvitation.title}`,
+  title: `${dummyInvitation.bride} & ${dummyInvitation.groom} — ${dummyInvitation.title}`,
   description: dummyInvitation.verseMalay,
 };
 

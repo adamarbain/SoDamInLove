@@ -15,6 +15,7 @@ export function useAutoScroll(enabled: boolean, startDelay = 2000) {
     let frameId = 0;
     let pauseUntil = 0;
     let previousFrameTime: number | null = null;
+    let pendingScroll = 0;
 
     const pauseForUserActivity = () => {
       pauseUntil = performance.now() + 4000;
@@ -31,7 +32,13 @@ export function useAutoScroll(enabled: boolean, startDelay = 2000) {
         const distance = target - element.scrollTop;
 
         if (distance <= 1) return;
-        element.scrollTop += Math.min(distance, elapsed * 0.04);
+        pendingScroll += Math.min(distance, elapsed * 0.04);
+        const wholePixels = Math.floor(pendingScroll);
+
+        if (wholePixels > 0) {
+          element.scrollTop += wholePixels;
+          pendingScroll -= wholePixels;
+        }
       }
 
       frameId = requestAnimationFrame(animate);

@@ -13,7 +13,7 @@ const invitationCopy = {
     brideRole: 'Pengantin Perempuan',
     familyIntro: 'Bersama keluarga:',
     familyInvitation:
-      'Dengan memohon rahmat dan ridha Allah SWT, kami mengundang anda untuk bersama-sama meraikan majlis perkahwinan anak-anak kami.',
+      'Dengan memohon rahmat dan ridha Allah SWT, kami mengundang anda untuk bersama-sama meraikan majlis perkahwinan anak kami.',
     maleParentRole: 'Bapa',
     femaleParentRole: 'Ibu',
     eventDetailsTitle: 'Butiran Majlis',

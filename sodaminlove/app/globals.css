@@ -58,9 +58,7 @@ body {
 
 .invitation-hero {
   isolation: isolate;
-  background:
-    radial-gradient(ellipse at 50% 12%, rgb(255 255 255 / 90%), transparent 52%),
-    linear-gradient(180deg, #fff8f4 0%, #f8e9e4 74%, #f4e3df 100%);
+  background: #fff;
 }
 
 .invitation-hero::before {
@@ -71,21 +69,6 @@ body {
   border-radius: 50% 50% 3px 3px / 18% 18% 3px 3px;
   box-shadow: inset 0 0 0 8px rgb(255 250 246 / 44%);
   content: '';
-}
-
-.invitation-hero::after {
-  position: absolute;
-  z-index: -1;
-  inset: auto 0 0;
-  height: 24%;
-  background:
-    radial-gradient(ellipse at 12% 100%, rgb(158 170 147 / 28%) 0 2%, transparent 20%),
-    radial-gradient(ellipse at 32% 100%, rgb(213 142 155 / 30%) 0 3%, transparent 24%),
-    radial-gradient(ellipse at 52% 100%, rgb(197 163 109 / 24%) 0 3%, transparent 24%),
-    radial-gradient(ellipse at 72% 100%, rgb(213 142 155 / 28%) 0 3%, transparent 22%),
-    radial-gradient(ellipse at 92% 100%, rgb(158 170 147 / 26%) 0 2%, transparent 20%);
-  content: '';
-  pointer-events: none;
 }
 
 .cover-stage {

@@ -70,6 +70,74 @@ const BotanicalArtwork = () => (
   </svg>
 )
 
+const PeonyBloom = ({ x, y, scale = 1 }: { x: number; y: number; scale?: number }) => (
+  <g transform={`translate(${x} ${y}) scale(${scale})`}>
+    {[0, 45, 90, 135, 180, 225, 270, 315].map((angle) => (
+      <g key={`outer-${angle}`} transform={`rotate(${angle})`}>
+        <ellipse cy="-19" rx="13" ry="25" fill="#d98f91" opacity=".8" />
+        <ellipse cy="-18" rx="9" ry="20" fill="#f3c3bd" opacity=".92" />
+      </g>
+    ))}
+    {[22, 67, 112, 157, 202, 247, 292, 337].map((angle) => (
+      <g key={`inner-${angle}`} transform={`rotate(${angle})`}>
+        <ellipse cy="-11" rx="8" ry="15" fill="#e8a9a5" />
+        <ellipse cy="-10" rx="5" ry="11" fill="#f8d5ca" />
+      </g>
+    ))}
+    <circle r="8" fill="#c88769" />
+    <circle r="4" fill="#f1d395" />
+  </g>
+)
+
+type FloralPlacement =
+  | 'top-right'
+  | 'middle-right'
+  | 'bottom-right'
+  | 'top-left'
+  | 'middle-left'
+  | 'bottom-left'
+
+const floralPlacements: Record<FloralPlacement, { className: string; transform?: string }> = {
+  'top-right': { className: 'right-0 -top-14' },
+  'middle-right': { className: 'right-0 top-1/2 -translate-y-1/2' },
+  'bottom-right': { className: 'right-0 -bottom-14', transform: 'scaleY(-1)' },
+  'top-left': { className: 'left-0 -top-14', transform: 'scaleX(-1)' },
+  'middle-left': { className: 'left-0 top-1/2 -translate-y-1/2', transform: 'scaleX(-1)' },
+  'bottom-left': { className: 'left-0 -bottom-14', transform: 'scale(-1, -1)' },
+}
+
+const FloralBackdrop = ({ placement = 'top-right' }: { placement?: FloralPlacement }) => (
+  <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
+    <svg
+      viewBox="0 0 300 440"
+      className={`absolute h-[390px] w-[250px] opacity-55 ${floralPlacements[placement].className}`}
+      style={{ transform: floralPlacements[placement].transform }}
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <path d="M298 -8C270 38 260 73 270 115c11 45 2 69-12 103-17 42-7 88-22 135-9 29-12 47-13 67" stroke="#71836c" strokeWidth="3" />
+      <path d="M273 64c-23-8-34-23-32-40 21 4 33 17 32 40ZM270 116c23-15 39-12 50 2-15 17-32 19-50-2ZM258 171c-24-5-37-19-36-36 22 2 36 15 36 36ZM251 229c24-14 40-11 50 4-16 16-33 17-50-4ZM241 292c-24-4-34-18-33-35 22 2 33 14 33 35ZM220 352c22-12 38-9 46 6-15 13-31 14-46-6Z" fill="#82977c" opacity=".88" />
+      <path d="M291 31c-17-5-25-15-24-27 15 3 24 12 24 27ZM262 91c-17-5-25-15-24-27 15 3 24 12 24 27ZM245 203c-17-5-25-15-24-27 15 3 24 12 24 27ZM222 269c18-9 32-6 39 6-13 11-27 11-39-6Z" fill="#a5b298" />
+
+      <PeonyBloom x={278} y={51} scale={1.22} />
+      <PeonyBloom x={259} y={183} scale={1} />
+      <PeonyBloom x={251} y={302} scale={0.78} />
+
+      <g fill="#fffdf8" stroke="#d7c5ad" strokeWidth="1">
+        <circle cx="232" cy="29" r="5" /><circle cx="246" cy="17" r="4" /><circle cx="257" cy="37" r="5" />
+        <circle cx="224" cy="47" r="4" /><circle cx="239" cy="58" r="5" /><circle cx="252" cy="72" r="4" />
+        <circle cx="236" cy="146" r="4" /><circle cx="251" cy="132" r="5" /><circle cx="260" cy="151" r="4" />
+        <circle cx="231" cy="165" r="5" /><circle cx="243" cy="180" r="4" />
+        <circle cx="220" cy="276" r="4" /><circle cx="234" cy="260" r="5" /><circle cx="244" cy="281" r="4" />
+      </g>
+      <g fill="#f5e8dc" opacity=".9">
+        <circle cx="232" cy="29" r="2" /><circle cx="257" cy="37" r="2" /><circle cx="239" cy="58" r="2" />
+        <circle cx="251" cy="132" r="2" /><circle cx="231" cy="165" r="2" /><circle cx="234" cy="260" r="2" />
+      </g>
+    </svg>
+  </div>
+)
+
 const sparklePositions = [
   ['8%', '17%'],
   ['19%', '38%'],
@@ -101,6 +169,7 @@ const SectionDivider = () => (
 const Hero = () => {
   return (
     <section className="invitation-hero relative flex min-h-screen items-center justify-center overflow-hidden text-navy">
+      <FloralBackdrop placement="top-right" />
       <BotanicalArtwork />
 
       {/* Twinkling sparkles */}
@@ -169,28 +238,6 @@ const Hero = () => {
 //   </section>
 // )
 
-const FloralEdge = () => (
-  <svg
-    aria-hidden="true"
-    viewBox="0 0 120 300"
-    className="pointer-events-none absolute right-0 top-0 z-0 h-72 w-28 opacity-70"
-    fill="none"
-    xmlns="http://www.w3.org/2000/svg"
-  >
-    <path d="M111 -8C78 38 116 69 84 106c-25 29 5 54-22 88-19 24 2 50-37 100" stroke="var(--sage)" strokeWidth="2" />
-    <path d="M99 35c-25-3-37-15-39-29 20-2 34 8 39 29ZM90 84c21-17 37-18 49-9-11 17-28 22-49 9ZM65 135c-23-4-34-16-35-30 20-1 32 10 35 30ZM55 192c21-16 37-17 48-7-11 16-28 21-48 7ZM38 247c-20-4-30-15-31-28 18 0 29 10 31 28Z" fill="var(--sage)" opacity=".8" />
-    <g fill="#e5b0b0">
-      <circle cx="97" cy="50" r="8" /><circle cx="109" cy="59" r="8" /><circle cx="108" cy="73" r="8" />
-      <circle cx="96" cy="79" r="8" /><circle cx="84" cy="70" r="8" /><circle cx="85" cy="56" r="8" />
-      <circle cx="68" cy="156" r="7" /><circle cx="79" cy="164" r="7" /><circle cx="77" cy="177" r="7" />
-      <circle cx="65" cy="182" r="7" /><circle cx="54" cy="174" r="7" /><circle cx="56" cy="161" r="7" />
-    </g>
-    <g fill="var(--champagne)">
-      <circle cx="97" cy="65" r="3" /><circle cx="66" cy="169" r="3" />
-    </g>
-  </svg>
-)
-
 const CouplePortrait = ({ name, source }: { name: string; source?: string }) => {
   const [imageLoaded, setImageLoaded] = React.useState(false)
   const initials = name
@@ -251,8 +298,8 @@ const CoupleSection = () => {
 
   return (
     <>
-      <section className="relative overflow-hidden bg-rose-50 px-6 py-12 text-gray-700">
-        <FloralEdge />
+      <section className="relative overflow-hidden bg-white px-6 py-12 text-gray-700">
+        <FloralBackdrop placement="middle-right" />
         <div className="relative z-10 mx-auto max-w-xl text-center">
           <p className="font-cormorant text-2xl leading-relaxed text-[var(--navy)]">
             {dummyInvitation.arabicGreeting}
@@ -293,7 +340,8 @@ const CoupleSection = () => {
         </div>
       </section>
 
-      <section className="relative overflow-hidden bg-rose-50 px-6 pb-12 pt-6 text-gray-700">
+      <section className="relative overflow-hidden bg-white px-6 pb-12 pt-6 text-gray-700">
+        <FloralBackdrop placement="bottom-left" />
         <div className="relative z-10 mx-auto max-w-sm space-y-10">
           <div className="flex items-center gap-4">
             <CouplePortrait name={dummyInvitation.bride} source={dummyInvitation.gallery[0]} />
@@ -302,7 +350,7 @@ const CoupleSection = () => {
             </p>
           </div>
           <p className="text-center font-cormorant text-lg italic text-[var(--rose)]">
-            dan pilihan pasangannya
+            dengan pilihan pasangannya
           </p>
           <div className="flex items-center gap-4">
             <p className="min-w-0 flex-1 text-center font-cormorant text-2xl font-medium uppercase leading-tight tracking-wide text-[var(--rose-deep)]">
@@ -320,8 +368,9 @@ const CoupleSection = () => {
 // Event Details Section
 const EventDetails = () => {
   return (
-    <section className="bg-gradient-to-b from-pearl to-ice px-6 py-16 text-navy">
-      <div className="max-w-xl mx-auto">
+    <section className="relative overflow-hidden bg-white px-6 py-16 text-navy">
+      <FloralBackdrop placement="top-left" />
+      <div className="relative z-10 mx-auto max-w-xl">
         <SectionDivider />
         <h3 className="text-3xl font-cormorant text-center mb-8">
           {copy.sections.eventDetailsTitle}
@@ -384,8 +433,9 @@ const Countdown = () => {
   }, [])
 
   return (
-    <section className="bg-gradient-to-b from-ice to-sky px-6 py-12 text-navy">
-      <div className="max-w-xl mx-auto text-center">
+    <section className="relative overflow-hidden bg-white px-6 py-12 text-navy">
+      <FloralBackdrop placement="middle-left" />
+      <div className="relative z-10 mx-auto max-w-xl text-center">
         <h3 className="text-2xl font-cormorant mb-8 opacity-90">
           {copy.sections.countdownTitle}
         </h3>
@@ -417,8 +467,9 @@ const Countdown = () => {
 // Program Timeline Section
 const ProgramTimeline = () => {
   return (
-    <section className="py-16 px-6 bg-gradient-to-b from-pearl to-ice text-navy">
-      <div className="mx-auto max-w-xl">
+    <section className="relative overflow-hidden bg-white py-16 px-6 text-navy">
+      <FloralBackdrop placement="bottom-right" />
+      <div className="relative z-10 mx-auto max-w-xl">
         <h3 className="mb-8 text-center font-great-vibes text-4xl text-navy">
           {copy.sections.programTitle}
         </h3>
@@ -448,8 +499,9 @@ const ProgramTimeline = () => {
 // Gallery Section
 const Gallery = () => {
   return (
-    <section className="py-16 px-6 bg-gradient-to-b from-sky to-ice text-navy">
-      <div className="max-w-xl mx-auto">
+    <section className="relative overflow-hidden bg-white py-16 px-6 text-navy">
+      <FloralBackdrop placement="middle-right" />
+      <div className="relative z-10 max-w-xl mx-auto">
         <SectionDivider />
         <h3 className="text-3xl font-cormorant text-center mb-8">
           {copy.sections.galleryTitle}
@@ -486,8 +538,9 @@ const Gallery = () => {
 // Closing Section
 const ClosingSection = () => {
   return (
-    <section className="bg-gradient-to-b from-sky to-ice px-6 py-16 text-navy">
-      <div className="max-w-xl mx-auto text-center">
+    <section className="relative overflow-hidden bg-white px-6 py-16 text-navy">
+      <FloralBackdrop placement="top-left" />
+      <div className="relative z-10 max-w-xl mx-auto text-center">
         <SectionDivider />
         <h3 className="text-2xl font-cormorant mb-8">
           {copy.sections.closingTitle}
@@ -517,9 +570,9 @@ const ClosingSection = () => {
 }
 
 // MainContent Component
-export default function MainContent() {
+export default function MainContent({ onRsvp }: { onRsvp: () => void }) {
   return (
-    <main className="invitation-main mx-auto min-h-screen max-w-[480px] bg-gradient-to-b from-pearl to-ice">
+    <main className="invitation-main mx-auto min-h-screen max-w-[480px] bg-white">
       {/* Hero */}
       <Hero />
 
@@ -540,6 +593,17 @@ export default function MainContent() {
 
       {/* Gallery */}
       <Gallery />
+
+      <div className="relative overflow-hidden bg-white px-6 py-10 text-center">
+        <FloralBackdrop placement="bottom-right" />
+        <button
+          type="button"
+          onClick={onRsvp}
+          className="relative z-10 rounded-full bg-[var(--rose-deep)] px-8 py-3 font-poppins text-sm font-medium tracking-wide text-white shadow-md transition-colors hover:bg-[var(--navy)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--rose-deep)]"
+        >
+          Sahkan Kehadiran
+        </button>
+      </div>
 
       {/* Closing */}
       <ClosingSection />
