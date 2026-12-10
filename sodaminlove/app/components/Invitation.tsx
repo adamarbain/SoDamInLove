@@ -36,7 +36,10 @@ export default function Invitation() {
       >
         {opened ? (
           <>
-            <MainContent onRsvp={() => setActivePopup('rsvp')} />
+            <MainContent
+              onRsvp={() => setActivePopup('rsvp')}
+              onCalendar={() => setActivePopup('calendar')}
+            />
             <BottomNav onNavigate={setActivePopup} activePopup={activePopup} />
           </>
         ) : (

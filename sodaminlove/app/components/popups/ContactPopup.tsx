@@ -15,7 +15,7 @@ export default function ContactPopup() {
         {contacts.map((contact) => (
           <div
             key={`${contact.name}-${contact.phone}`}
-            className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 rounded-xl bg-[#f7e9e5] p-4 text-center shadow-sm"
+            className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 rounded-xl bg-[var(--ice)] p-4 text-center shadow-sm"
           >
             <div className="min-w-0">
               <p className="font-medium leading-snug text-[var(--navy)]">{contact.name}</p>
