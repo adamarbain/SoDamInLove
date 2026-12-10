@@ -61,22 +61,27 @@ export default function BottomNav({ onNavigate, activePopup }: BottomNavProps) {
   ] as const;
 
   return (
-    <nav className="invitation-navigation fixed inset-x-0 bottom-0 z-40 mx-auto max-w-[480px] border-t border-[var(--silver)] bg-[var(--navy)]/80 backdrop-blur-md">
-      <div className="invitation-navigation-items flex h-[70px] items-center justify-around px-4">
+    <nav className="fixed inset-x-0 bottom-0 z-40 mx-auto max-w-[480px]">
+      <div
+        className="invitation-navigation-items flex items-end justify-around px-4"
+        style={{
+          height: 'calc(48px + env(safe-area-inset-bottom))',
+          paddingBottom: 'env(safe-area-inset-bottom)',
+        }}
+      >
         {navItems.map((item) => (
           <button
             key={item.id}
             type="button"
             onClick={() => onNavigate(item.id)}
-            className={`invitation-navigation-button flex flex-col items-center gap-1 transition-colors hover:text-white ${
-              activePopup === item.id ? 'text-white' : 'text-white/80'
+            className={`invitation-navigation-button flex h-11 w-11 items-end justify-center pb-1 transition-colors hover:text-[#8f7340] ${
+              activePopup === item.id ? 'text-[#612700]' : 'text-[#612700]/80'
             }`}
             aria-label={item.label}
             aria-haspopup="dialog"
             aria-expanded={activePopup === item.id}
           >
             <NavigationIcon id={item.id} />
-            <span className="invitation-navigation-label text-xs">{item.label}</span>
           </button>
         ))}
       </div>

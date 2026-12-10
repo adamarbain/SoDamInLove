@@ -308,13 +308,16 @@ export default function MainContent({ onRsvp, onCalendar }: MainContentProps) {
               'linear-gradient(90deg, rgba(255, 253, 249, 0.42) 0%, rgba(255, 253, 249, 0.82) 20%, rgba(255, 253, 249, 0.82) 80%, rgba(255, 253, 249, 0.42) 100%), url("https://jemputan.me/images/upload/staticbg/1793177690_MIN043_StaticBG.png")',
             backgroundPosition: 'center top',
             backgroundRepeat: 'no-repeat',
-            backgroundSize: '100% 100%, cover',
+            backgroundSize: '100% 100%, 100% 100%',
           }}
         />
       </div>
       <main
         id="invitation-content"
-        className="invitation-main relative z-10 mx-auto min-h-full max-w-[480px] pb-24 text-[#612700]"
+        className="invitation-main relative z-10 mx-auto min-h-full max-w-[480px] text-[#612700]"
+        style={{
+          paddingBottom: 'calc(48px + env(safe-area-inset-bottom))',
+        }}
       >
         <InvitationIntro />
         <EventDetails onCalendar={onCalendar} />

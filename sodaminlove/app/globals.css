@@ -105,12 +105,6 @@ body {
   transform: translateX(102%);
 }
 
-.invitation-navigation {
-  border-color: rgb(255 255 255 / 30%);
-  background: rgb(97 39 0 / 96%);
-  box-shadow: 0 -8px 28px rgb(74 56 40 / 10%);
-}
-
 @keyframes fadeIn {
   from {
     opacity: 0;
